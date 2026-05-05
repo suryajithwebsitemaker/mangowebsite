@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mango Bliss — Pure Mango Juice</title>
+  <meta name="description" content="Mango Bliss — Premium cold-pressed mango juice made from handpicked Alphonso mangoes. 100% natural, farm to bottle." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ─── CSS DESIGN SYSTEM ─── */
+    :root {
+      --mango-yellow: #FFCC02;
+      --mango-orange: #FF8000;
+      --mango-deep:   #D45F00;
+      --mango-light:  #FFE44D;
+      --leaf-green:   #2D6A4F;
+      --leaf-bright:  #52B788;
+      --bark-brown:   #3A1A00;
+      --cream:        #FFF8E7;
+      --cream-dark:   #FFF0CC;
+      --text-dark:    #1A0A00;
+      --text-mid:     #5C3317;
+      --glass-bg:     rgba(255, 248, 231, 0.12);
+      --glass-border: rgba(255, 204, 2, 0.3);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bark-brown);
+      color: var(--cream);
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 { font-family: 'Outfit', sans-serif; }
+
+    /* ─── SCROLLBAR ─── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bark-brown); }
+    ::-webkit-scrollbar-thumb { background: var(--mango-orange); border-radius: 3px; }
+
+    /* ─── NAVBAR ─── */
+    .navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5%;
+      height: 72px;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      background: rgba(58, 26, 0, 0.6);
+      border-bottom: 1px solid var(--glass-border);
+      transition: all 0.4s ease;
+    }
+    .navbar.scrolled {
+      background: rgba(58, 26, 0, 0.92);
+      box-shadow: 0 4px 40px rgba(0,0,0,0.4);
+    }
+    .nav-logo {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 900; font-size: 1.6rem;
+      background: linear-gradient(135deg, var(--mango-yellow), var(--mango-orange));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text; letter-spacing: -0.5px;
+    }
+    .nav-logo span { color: var(--leaf-bright); -webkit-text-fill-color: var(--leaf-bright); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: var(--cream); text-decoration: none;
+      font-size: 0.9rem; font-weight: 500;
+      opacity: 0.85; transition: opacity 0.2s, color 0.2s;
+    }
+    .nav-links a:hover { opacity: 1; color: var(--mango-yellow); }
+    .nav-cta {
+      background: linear-gradient(135deg, var(--mango-yellow), var(--mango-orange));
+      color: var(--bark-brown) !important; -webkit-text-fill-color: var(--bark-brown) !important;
+      opacity: 1 !important; padding: 0.45rem 1.2rem;
+      border-radius: 50px; font-weight: 700 !important;
+      transition: transform 0.2s, box-shadow 0.2s !important;
+    }
+    .nav-cta:hover { transform: scale(1.05); box-shadow: 0 4px 20px rgba(255,128,0,0.5) !important; }
+
+    /* ─── HERO ─── */
+    .hero {
+      position: relative; width: 100%; height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at center top, #5C2A00 0%, #2A0D00 60%, #1A0800 100%);
+    }
+    .hero-img-wrap {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .hero-img-wrap img {
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: center;
+      opacity: 0.65; filter: saturate(1.4) contrast(1.1);
+    }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(58,26,0,0.1) 0%,
+        rgba(58,26,0,0.3) 40%,
+        rgba(58,26,0,0.85) 90%,
+        rgba(58,26,0,1) 100%
+      );
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      text-align: center; padding: 0 5%;
+      max-width: 900px;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255,204,2,0.15);
+      border: 1px solid var(--mango-yellow);
+      color: var(--mango-yellow);
+      font-size: 0.78rem; font-weight: 600; letter-spacing: 3px;
+      text-transform: uppercase; padding: 0.4rem 1.2rem;
+      border-radius: 50px; margin-bottom: 1.5rem;
+    }
+    .hero-title {
+      font-size: clamp(3.5rem, 9vw, 8rem);
+      font-weight: 900; line-height: 0.95;
+      letter-spacing: -3px;
+      background: linear-gradient(160deg, #FFE44D 0%, #FFCC02 30%, #FF8000 70%, #D45F00 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: drop-shadow(0 0 40px rgba(255,128,0,0.4));
+      margin-bottom: 1.5rem;
+    }
+    .hero-sub {
+      font-size: clamp(1rem, 2vw, 1.3rem);
+      color: rgba(255,248,231,0.8); font-weight: 300;
+      line-height: 1.6; max-width: 520px; margin: 0 auto 2.5rem;
+    }
+    .hero-cta-group { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--mango-yellow), var(--mango-orange));
+      color: var(--bark-brown); font-family: 'Outfit', sans-serif;
+      font-size: 1rem; font-weight: 700; padding: 0.9rem 2.2rem;
+      border: none; border-radius: 50px; cursor: pointer;
+      transition: transform 0.25s, box-shadow 0.25s;
+      box-shadow: 0 8px 30px rgba(255,128,0,0.4);
+      text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem;
+    }
+    .btn-primary:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 14px 40px rgba(255,128,0,0.6); }
+    .btn-outline {
+      background: transparent; color: var(--cream);
+      font-family: 'Outfit', sans-serif; font-size: 1rem; font-weight: 600;
+      padding: 0.9rem 2.2rem; border: 1.5px solid rgba(255,248,231,0.35);
+      border-radius: 50px; cursor: pointer; transition: all 0.25s;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem;
+    }
+    .btn-outline:hover { background: rgba(255,248,231,0.1); border-color: var(--mango-yellow); }
+    .hero-scroll {
+      position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+      z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 0.4rem;
+    }
+    .hero-scroll span { font-size: 0.72rem; letter-spacing: 2px; opacity: 0.5; text-transform: uppercase; }
+    .scroll-line {
+      width: 1px; height: 50px;
+      background: linear-gradient(to bottom, var(--mango-yellow), transparent);
+      animation: scrollPulse 1.8s ease-in-out infinite;
+    }
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.3; transform: scaleY(1); }
+      50% { opacity: 1; transform: scaleY(1.1); }
+    }
+
+    /* ─── SECTION BASE ─── */
+    .section { padding: 7rem 5%; position: relative; }
+    .section-label {
+      font-size: 0.75rem; font-weight: 600; letter-spacing: 4px;
+      text-transform: uppercase; color: var(--leaf-bright); margin-bottom: 1rem;
+    }
+    .section-title {
+      font-size: clamp(2.2rem, 5vw, 4rem); font-weight: 800;
+      line-height: 1.05; letter-spacing: -1.5px;
+      background: linear-gradient(135deg, var(--mango-yellow), var(--mango-orange));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text; margin-bottom: 1.2rem;
+    }
+    .section-desc {
+      font-size: 1.05rem; color: rgba(255,248,231,0.7);
+      line-height: 1.75; max-width: 520px;
+    }
+
+    /* ─── ABOUT ─── */
+    .about { background: linear-gradient(160deg, #2A0D00 0%, var(--bark-brown) 100%); }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 5rem; align-items: center; max-width: 1200px; margin: 0 auto;
+    }
+    .about-image-wrap {
+      position: relative; border-radius: 24px; overflow: hidden;
+    }
+    .about-image-wrap img {
+      width: 100%; border-radius: 24px;
+      filter: saturate(1.3); transition: transform 0.6s ease;
+    }
+    .about-image-wrap:hover img { transform: scale(1.04); }
+    .about-glow {
+      position: absolute; inset: 0; border-radius: 24px;
+      box-shadow: inset 0 0 60px rgba(255,128,0,0.2),
+                  0 0 60px rgba(255,204,2,0.15);
+      pointer-events: none;
+    }
+    .about-stat-row { display: flex; gap: 2.5rem; margin-top: 2.5rem; }
+    .about-stat span:first-child {
+      display: block; font-family: 'Outfit', sans-serif;
+      font-size: 2.8rem; font-weight: 900; color: var(--mango-yellow); line-height: 1;
+    }
+    .about-stat span:last-child { font-size: 0.85rem; color: rgba(255,248,231,0.6); }
+
+    /* ─── SPECIALITY ─── */
+    .speciality { background: var(--bark-brown); }
+    .spec-header { text-align: center; max-width: 700px; margin: 0 auto 4rem; }
+    .spec-header .section-desc { margin: 0 auto; }
+    .spec-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem; max-width: 1200px; margin: 0 auto;
+    }
+    .spec-card {
+      background: linear-gradient(145deg, rgba(255,255,255,0.05), rgba(255,128,0,0.06));
+      border: 1px solid rgba(255,204,2,0.15);
+      border-radius: 20px; padding: 2.2rem 1.8rem;
+      text-align: center; position: relative; overflow: hidden;
+      transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+      cursor: default;
+    }
+    .spec-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--mango-yellow), var(--mango-orange));
+      opacity: 0; transition: opacity 0.3s;
+    }
+    .spec-card:hover { transform: translateY(-8px); border-color: rgba(255,204,2,0.4); box-shadow: 0 20px 60px rgba(255,128,0,0.2); }
+    .spec-card:hover::before { opacity: 1; }
+    .spec-icon {
+      width: 64px; height: 64px; margin: 0 auto 1.4rem;
+      background: linear-gradient(135deg, rgba(255,204,2,0.15), rgba(255,128,0,0.15));
+      border-radius: 18px; display: flex; align-items: center; justify-content: center;
+      font-size: 2rem;
+    }
+    .spec-card h3 {
+      font-family: 'Outfit', sans-serif; font-size: 1.15rem; font-weight: 700;
+      color: var(--mango-yellow); margin-bottom: 0.7rem;
+    }
+    .spec-card p { font-size: 0.875rem; color: rgba(255,248,231,0.65); line-height: 1.65; }
+
+    /* ─── INGREDIENTS / NATURE ─── */
+    .nature {
+      background: linear-gradient(160deg, #1A3A28 0%, #0D2418 60%, var(--bark-brown) 100%);
+      overflow: hidden;
+    }
+    .nature-inner {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 4rem; align-items: center; max-width: 1200px; margin: 0 auto;
+    }
+    .nature-tree {
+      position: relative; display: flex; justify-content: center;
+    }
+    .nature-tree img {
+      width: 100%; max-width: 500px;
+      filter: drop-shadow(0 20px 60px rgba(45,106,79,0.5)) saturate(1.3);
+      animation: treeSway 6s ease-in-out infinite;
+    }
+    @keyframes treeSway {
+      0%, 100% { transform: rotate(-1.5deg); }
+      50% { transform: rotate(1.5deg); }
+    }
+    .ingredient-list { display: flex; flex-direction: column; gap: 1.2rem; margin-top: 2rem; }
+    .ingredient-item {
+      display: flex; align-items: center; gap: 1rem;
+      padding: 1.2rem 1.5rem;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(82,183,136,0.2);
+      border-radius: 14px; transition: all 0.3s;
+    }
+    .ingredient-item:hover {
+      background: rgba(82,183,136,0.1);
+      border-color: rgba(82,183,136,0.5);
+      transform: translateX(8px);
+    }
+    .ingredient-icon { font-size: 1.8rem; flex-shrink: 0; width: 44px; text-align: center; }
+    .ingredient-item h4 { font-family: 'Outfit', sans-serif; font-size: 1rem; font-weight: 700; color: var(--leaf-bright); margin-bottom: 0.2rem; }
+    .ingredient-item p { font-size: 0.82rem; color: rgba(255,248,231,0.55); }
+
+    /* ─── FLOATING LEAVES ─── */
+    .floating-leaves {
+      position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 0;
+    }
+    .leaf {
+      position: absolute;
+      animation: floatLeaf linear infinite;
+      opacity: 0;
+    }
+    .leaf svg { fill: var(--leaf-green); }
+
+    @keyframes floatLeaf {
+      0%   { transform: translateY(110vh) rotate(0deg) scale(0.6); opacity: 0; }
+      5%   { opacity: 0.7; }
+      95%  { opacity: 0.4; }
+      100% { transform: translateY(-20vh) rotate(720deg) scale(1); opacity: 0; }
+    }
+
+    /* ─── TESTIMONIALS ─── */
+    .testimonials { background: linear-gradient(160deg, var(--bark-brown) 0%, #2A0D00 100%); }
+    .testi-header { text-align: center; max-width: 600px; margin: 0 auto 4rem; }
+    .testi-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem; max-width: 1200px; margin: 0 auto;
+    }
+    .testi-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,204,2,0.12);
+      border-radius: 20px; padding: 2rem;
+      position: relative; overflow: hidden;
+    }
+    .testi-card::after {
+      content: '"';
+      position: absolute; top: -10px; right: 20px;
+      font-size: 8rem; font-family: Georgia, serif;
+      color: rgba(255,204,2,0.06); line-height: 1;
+      pointer-events: none;
+    }
+    .testi-stars { color: var(--mango-yellow); font-size: 0.9rem; margin-bottom: 1rem; letter-spacing: 2px; }
+    .testi-card p { font-size: 0.95rem; color: rgba(255,248,231,0.75); line-height: 1.75; margin-bottom: 1.5rem; font-style: italic; }
+    .testi-author { display: flex; align-items: center; gap: 0.8rem; }
+    .testi-avatar {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--mango-yellow), var(--mango-orange));
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Outfit', sans-serif; font-weight: 700;
+      color: var(--bark-brown); font-size: 1rem; flex-shrink: 0;
+    }
+    .testi-author div span:first-child { display: block; font-weight: 600; font-size: 0.9rem; color: var(--cream); }
+    .testi-author div span:last-child { font-size: 0.78rem; color: rgba(255,248,231,0.45); }
+
+    /* ─── MARQUEE BANNER ─── */
+    .marquee-section {
+      background: linear-gradient(90deg, var(--mango-orange), var(--mango-deep), var(--mango-orange));
+      padding: 1.2rem 0; overflow: hidden; white-space: nowrap;
+    }
+    .marquee-track {
+      display: inline-flex; gap: 2rem;
+      animation: marqueeScroll 18s linear infinite;
+    }
+    .marquee-track span {
+      font-family: 'Outfit', sans-serif; font-size: 1rem; font-weight: 700;
+      color: var(--bark-brown); letter-spacing: 1px; flex-shrink: 0;
+    }
+    .marquee-track .dot { color: rgba(58,26,0,0.5); }
+    @keyframes marqueeScroll {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* ─── FOOTER ─── */
+    .footer {
+      background: #1A0800; padding: 5rem 5% 2.5rem;
+      border-top: 1px solid rgba(255,204,2,0.1);
+    }
+    .footer-grid {
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem; max-width: 1200px; margin: 0 auto 3rem;
+    }
+    .footer-brand p {
+      font-size: 0.875rem; color: rgba(255,248,231,0.5);
+      line-height: 1.7; max-width: 280px; margin-top: 1rem;
+    }
+    .footer-col h5 {
+      font-family: 'Outfit', sans-serif; font-size: 0.9rem; font-weight: 700;
+      color: var(--mango-yellow); margin-bottom: 1rem; letter-spacing: 0.5px;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+    .footer-col ul a {
+      font-size: 0.875rem; color: rgba(255,248,231,0.5);
+      text-decoration: none; transition: color 0.2s;
+    }
+    .footer-col ul a:hover { color: var(--mango-yellow); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.05);
+      padding-top: 2rem; text-align: center; max-width: 1200px; margin: 0 auto;
+    }
+    .footer-bottom p { font-size: 0.8rem; color: rgba(255,248,231,0.3); }
+    .footer-bottom span { color: var(--mango-yellow); }
+
+    /* ─── REVEAL ANIMATIONS ─── */
+    .reveal {
+      opacity: 0; transform: translateY(50px);
+      transition: opacity 0.8s cubic-bezier(0.16,1,0.3,1),
+                  transform 0.8s cubic-bezier(0.16,1,0.3,1);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-left {
+      opacity: 0; transform: translateX(-60px);
+      transition: opacity 0.9s cubic-bezier(0.16,1,0.3,1),
+                  transform 0.9s cubic-bezier(0.16,1,0.3,1);
+    }
+    .reveal-left.visible { opacity: 1; transform: translateX(0); }
+    .reveal-right {
+      opacity: 0; transform: translateX(60px);
+      transition: opacity 0.9s cubic-bezier(0.16,1,0.3,1),
+                  transform 0.9s cubic-bezier(0.16,1,0.3,1);
+    }
+    .reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+    /* stagger delays */
+    .delay-1 { transition-delay: 0.1s !important; }
+    .delay-2 { transition-delay: 0.2s !important; }
+    .delay-3 { transition-delay: 0.3s !important; }
+    .delay-4 { transition-delay: 0.4s !important; }
+
+    /* ─── HERO PARALLAX ─── */
+    .hero-img-wrap img { will-change: transform; }
+
+    /* ══════════════════════════════════════════
+       ─── CUSTOM MANGO CURSOR ───
+    ══════════════════════════════════════════ */
+    * { cursor: none !important; }
+
+    #cursor-ring {
+      position: fixed; top: 0; left: 0; z-index: 99999;
+      width: 36px; height: 36px; border-radius: 50%;
+      border: 2.5px solid var(--mango-yellow);
+      background: radial-gradient(circle, rgba(255,204,2,0.18) 0%, transparent 70%);
+      box-shadow: 0 0 18px rgba(255,204,2,0.55), 0 0 40px rgba(255,128,0,0.3);
+      pointer-events: none; transform: translate(-50%, -50%);
+      transition: width 0.18s ease, height 0.18s ease,
+                  border-color 0.18s ease, box-shadow 0.18s ease,
+                  background 0.18s ease;
+      will-change: transform;
+    }
+    #cursor-dot {
+      position: fixed; top: 0; left: 0; z-index: 100000;
+      width: 10px; height: 10px; border-radius: 50%;
+      background: radial-gradient(circle, #FFE44D 0%, #FF8000 100%);
+      box-shadow: 0 0 10px rgba(255,204,2,0.9), 0 0 24px rgba(255,128,0,0.6);
+      pointer-events: none; transform: translate(-50%, -50%);
+      transition: transform 0.06s linear;
+      will-change: transform;
+    }
+    #cursor-ring.hover {
+      width: 56px; height: 56px;
+      border-color: var(--mango-orange);
+      background: radial-gradient(circle, rgba(255,128,0,0.22) 0%, transparent 70%);
+      box-shadow: 0 0 30px rgba(255,128,0,0.7), 0 0 60px rgba(255,204,2,0.4);
+    }
+    #cursor-ring.click {
+      width: 20px; height: 20px;
+      background: radial-gradient(circle, rgba(255,204,2,0.5) 0%, transparent 70%);
+    }
+    /* Cursor trail sparks */
+    .cursor-spark {
+      position: fixed; border-radius: 50%;
+      pointer-events: none; z-index: 99998;
+      animation: sparkFade 0.6s ease-out forwards;
+    }
+    @keyframes sparkFade {
+      0%   { opacity: 0.9; transform: translate(-50%, -50%) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -50%) scale(0.1); }
+    }
+
+    /* ══════════════════════════════════════════
+       ─── GLOW ORBS ───
+    ══════════════════════════════════════════ */
+    .glow-orb {
+      position: absolute; border-radius: 50%;
+      pointer-events: none; z-index: 0;
+      filter: blur(80px);
+      animation: orbPulse ease-in-out infinite;
+    }
+    @keyframes orbPulse {
+      0%, 100% { opacity: 0.35; transform: scale(1); }
+      50%       { opacity: 0.65; transform: scale(1.15); }
+    }
+    .orb-yellow { background: radial-gradient(circle, rgba(255,204,2,0.7) 0%, transparent 70%); }
+    .orb-orange { background: radial-gradient(circle, rgba(255,128,0,0.6) 0%, transparent 70%); }
+    .orb-green  { background: radial-gradient(circle, rgba(45,106,79,0.6)  0%, transparent 70%); }
+
+    /* Section glow accent line */
+    .glow-line {
+      position: absolute; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,204,2,0.4), rgba(255,128,0,0.5), transparent);
+      animation: glowLinePulse 3s ease-in-out infinite;
+    }
+    @keyframes glowLinePulse {
+      0%, 100% { opacity: 0.4; }
+      50%       { opacity: 1; }
+    }
+
+    /* Card inner glow on hover */
+    .spec-card:hover .spec-icon {
+      box-shadow: 0 0 30px rgba(255,204,2,0.5), 0 0 60px rgba(255,128,0,0.3);
+      background: linear-gradient(135deg, rgba(255,204,2,0.3), rgba(255,128,0,0.3));
+    }
+
+    /* ══════════════════════════════════════════
+       ─── GRAVITY-LOSS PARTICLES ───
+    ══════════════════════════════════════════ */
+    #gravity-canvas {
+      position: fixed; inset: 0;
+      pointer-events: none; z-index: 1;
+      width: 100%; height: 100%;
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 1024px) {
+      .spec-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .about-grid, .nature-inner { grid-template-columns: 1fr; }
+      .testi-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .spec-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 480px) {
+      .spec-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ─── CUSTOM CURSOR ─── -->
+  <div id="cursor-ring"></div>
+  <div id="cursor-dot"></div>
+
+  <!-- ─── GRAVITY-LOSS CANVAS ─── -->
+  <canvas id="gravity-canvas"></canvas>
+
+  <!-- ─── NAVBAR ─── -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-logo">Mango<span>Bliss</span></div>
+    <ul class="nav-links">
+      <li><a href="#about">Our Story</a></li>
+      <li><a href="#speciality">Speciality</a></li>
+      <li><a href="#nature">Ingredients</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#order" class="nav-cta">Order Now</a></li>
+    </ul>
+  </nav>
+
+  <!-- ─── FLOATING LEAVES LAYER ─── -->
+  <div class="floating-leaves" id="floatingLeaves"></div>
+
+  <!-- ─── HERO ─── -->
+  <section class="hero" id="hero">
+    <!-- Glow orbs inside hero -->
+    <div class="glow-orb orb-yellow" style="width:500px;height:500px;top:-100px;right:-100px;animation-duration:7s;"></div>
+    <div class="glow-orb orb-orange" style="width:350px;height:350px;bottom:50px;left:-80px;animation-duration:5s;animation-delay:-2s;"></div>
+    <div class="hero-bg"></div>
+    <div class="hero-img-wrap" id="heroImgWrap">
+      <img src="mango_hero.png" alt="Mango juice splash" id="heroImg" />
+    </div>
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content" id="heroContent">
+      <div class="hero-badge" id="heroBadge">100% Pure · Cold Pressed · Farm to Bottle</div>
+      <h1 class="hero-title" id="heroTitle">Pure<br/>Mango<br/>Bliss</h1>
+      <p class="hero-sub" id="heroSub">
+        Handpicked Alphonso mangoes. Nothing added. Nothing taken away.
+        Just the golden taste of summer — every single sip.
+      </p>
+      <div class="hero-cta-group" id="heroCta">
+        <a href="#order" class="btn-primary">🥭 Order Now</a>
+        <a href="#speciality" class="btn-outline">Explore Speciality</a>
+      </div>
+    </div>
+
+    <div class="hero-scroll">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ─── MARQUEE ─── -->
+  <div class="marquee-section">
+    <div class="marquee-track" id="marqueeTrack"></div>
+  </div>
+
+  <!-- ─── ABOUT ─── -->
+  <section class="section about" id="about">
+    <div class="glow-line" style="top:0;"></div>
+    <div class="glow-orb orb-orange" style="width:400px;height:400px;top:20%;right:5%;animation-duration:8s;"></div>
+    <div class="about-grid">
+      <div class="reveal-left">
+        <div class="about-image-wrap">
+          <img src="mango_tree.png" alt="Mango tree" />
+          <div class="about-glow"></div>
+        </div>
+      </div>
+      <div class="reveal-right">
+        <p class="section-label">Our Story</p>
+        <h2 class="section-title">Born in the<br/>Mango Orchards</h2>
+        <p class="section-desc">
+          Deep in the sun-drenched groves of Ratnagiri, our journey started with
+          one obsession — preserving the soul of a perfectly ripe Alphonso mango.
+          Every bottle we craft is a love letter to that golden fruit.
+        </p>
+        <div class="about-stat-row">
+          <div class="about-stat">
+            <span>100%</span>
+            <span>Natural Juice</span>
+          </div>
+          <div class="about-stat">
+            <span>12+</span>
+            <span>Years of Craft</span>
+          </div>
+          <div class="about-stat">
+            <span>2M+</span>
+            <span>Happy Sippers</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── SPECIALITY ─── -->
+  <section class="section speciality" id="speciality">
+    <div class="glow-line" style="top:0;"></div>
+    <div class="glow-orb orb-yellow" style="width:500px;height:500px;top:30%;left:-150px;animation-duration:9s;animation-delay:-3s;"></div>
+    <div class="glow-orb orb-orange" style="width:300px;height:300px;bottom:10%;right:5%;animation-duration:6s;"></div>
+    <div class="spec-header reveal">
+      <p class="section-label">What Sets Us Apart</p>
+      <h2 class="section-title">Juice Speciality</h2>
+      <p class="section-desc">
+        From orchard to your glass — each step is a promise of purity, flavour,
+        and uncompromised quality.
+      </p>
+    </div>
+    <div class="spec-grid">
+      <div class="spec-card reveal delay-1">
+        <div class="spec-icon">🌿</div>
+        <h3>100% Natural</h3>
+        <p>Zero additives, zero preservatives. Just pure mango — as nature intended. Every bottle contains 100% fruit content.</p>
+      </div>
+      <div class="spec-card reveal delay-2">
+        <div class="spec-icon">❄️</div>
+        <h3>Cold Pressed</h3>
+        <p>Our cold-press technology extracts juice without heat, preserving every vitamin, enzyme, and antioxidant intact.</p>
+      </div>
+      <div class="spec-card reveal delay-3">
+        <div class="spec-icon">🥭</div>
+        <h3>Alphonso Mangoes</h3>
+        <p>We source only Grade-A Alphonso mangoes — the king of mangoes — directly from certified organic farms.</p>
+      </div>
+      <div class="spec-card reveal delay-4">
+        <div class="spec-icon">🌱</div>
+        <h3>Farm Fresh</h3>
+        <p>Pressed within 4 hours of harvest. Zero time between tree and bottle means maximum freshness in every drop.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── NATURE / INGREDIENTS ─── -->
+  <section class="section nature" id="nature">
+    <div class="glow-line" style="top:0;"></div>
+    <div class="glow-orb orb-green" style="width:600px;height:600px;top:10%;right:-200px;animation-duration:10s;animation-delay:-4s;"></div>
+    <div class="glow-orb orb-yellow" style="width:280px;height:280px;bottom:5%;left:5%;animation-duration:7s;"></div>
+    <div class="nature-inner">
+      <div class="nature-tree reveal-left">
+        <img src="mango_tree.png" alt="Mango tree branch" />
+      </div>
+      <div class="reveal-right">
+        <p class="section-label">Pure Ingredients</p>
+        <h2 class="section-title">Straight<br/>from Nature</h2>
+        <p class="section-desc">
+          No labs, no artificial flavours. Our secret ingredient is the earth itself —
+          rich soil, tropical rain, and golden Indian sun.
+        </p>
+        <div class="ingredient-list">
+          <div class="ingredient-item">
+            <div class="ingredient-icon">🥭</div>
+            <div>
+              <h4>Alphonso Mango Pulp</h4>
+              <p>Hand-selected, tree-ripened, full of fibre and beta-carotene</p>
+            </div>
+          </div>
+          <div class="ingredient-item">
+            <div class="ingredient-icon">💧</div>
+            <div>
+              <h4>Spring Water</h4>
+              <p>Naturally filtered mountain spring water — nothing else</p>
+            </div>
+          </div>
+          <div class="ingredient-item">
+            <div class="ingredient-icon">🌞</div>
+            <div>
+              <h4>Vitamin C (Natural)</h4>
+              <p>From the mango itself — 60mg per 200ml serving, naturally</p>
+            </div>
+          </div>
+          <div class="ingredient-item">
+            <div class="ingredient-icon">🍃</div>
+            <div>
+              <h4>Organic Lemon Zest</h4>
+              <p>A whisper of lemon rounds out the tropical brightness</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── TESTIMONIALS ─── -->
+  <section class="section testimonials" id="testimonials">
+    <div class="testi-header reveal">
+      <p class="section-label">What People Say</p>
+      <h2 class="section-title">Loved by Millions</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card reveal delay-1">
+        <div class="testi-stars">★★★★★</div>
+        <p>"Honestly the closest thing to biting into a fresh Alphonso mango. I can taste the farm in every sip. Absolutely incredible."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">P</div>
+          <div>
+            <span>Priya Nair</span>
+            <span>Mumbai, MH</span>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal delay-2">
+        <div class="testi-stars">★★★★★</div>
+        <p>"Our family has replaced store-bought juice entirely. MangoBliss is the only juice my kids ask for. The taste is out of this world."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">R</div>
+          <div>
+            <span>Rahul Mehta</span>
+            <span>Pune, MH</span>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal delay-3">
+        <div class="testi-stars">★★★★★</div>
+        <p>"I'm a nutritionist and I recommend MangoBliss to all my clients. The cold-pressed process keeps all the goodness perfectly intact."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">S</div>
+          <div>
+            <span>Sunita Rao</span>
+            <span>Bangalore, KA</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── ORDER CTA ─── -->
+  <section class="section" id="order" style="
+    background: radial-gradient(ellipse at center, #5C2A00 0%, #2A0D00 70%);
+    text-align: center; padding: 8rem 5%;
+  ">
+    <div class="reveal">
+      <p class="section-label" style="text-align:center;">Limited Season Stock</p>
+      <h2 style="
+        font-size: clamp(2.5rem, 6vw, 5rem); font-weight: 900; letter-spacing: -2px;
+        line-height: 1.05; margin-bottom: 1.5rem;
+        background: linear-gradient(160deg, #FFE44D, #FFCC02, #FF8000);
+        -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      ">
+        Taste the Season.<br/>Order Today.
+      </h2>
+      <p style="color: rgba(255,248,231,0.7); max-width: 480px; margin: 0 auto 2.5rem; line-height: 1.75; font-size: 1.05rem;">
+        Fresh batches pressed weekly. Subscribe for auto-delivery and
+        never miss the season — shipped in eco-chilled packaging.
+      </p>
+      <a href="mailto:hello@mangobliss.com" class="btn-primary" style="font-size:1.1rem; padding: 1rem 2.8rem;">
+        🥭 Get Your Bliss Box
+      </a>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ─── -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo" style="font-size:1.8rem;">Mango<span style="color:var(--leaf-bright); -webkit-text-fill-color:var(--leaf-bright);">Bliss</span></div>
+        <p>Premium cold-pressed mango juice. Born in the Alphonso orchards of Ratnagiri. Crafted with love, pressed with purpose.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <ul>
+          <li><a href="#about">Our Story</a></li>
+          <li><a href="#speciality">Speciality</a></li>
+          <li><a href="#nature">Ingredients</a></li>
+          <li><a href="#">Sustainability</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Products</h5>
+        <ul>
+          <li><a href="#">Classic Alphonso</a></li>
+          <li><a href="#">Mango Lychee Blend</a></li>
+          <li><a href="#">Mango Chilli Twist</a></li>
+          <li><a href="#">Seasonal Specials</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Contact</h5>
+        <ul>
+          <li><a href="mailto:hello@mangobliss.com">hello@mangobliss.com</a></li>
+          <li><a href="#">+91 98765 43210</a></li>
+          <li><a href="#">Ratnagiri, MH, India</a></li>
+          <li><a href="#">@mangobliss</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 <span>MangoBliss</span>. All rights reserved. Made by suryajith</p>
+    </div>
+  </footer>
+
+  <script>
+    /* ══════════════════════════════
+       CUSTOM MANGO CURSOR
+    ══════════════════════════════ */
+    (function() {
+      const ring = document.getElementById('cursor-ring');
+      const dot  = document.getElementById('cursor-dot');
+      let mx = -200, my = -200;
+      let rx = -200, ry = -200;
+      let sparkTimer = 0;
+
+      document.addEventListener('mousemove', (e) => {
+        mx = e.clientX; my = e.clientY;
+        dot.style.left = mx + 'px'; dot.style.top = my + 'px';
+
+        // Emit cursor sparks occasionally
+        sparkTimer++;
+        if (sparkTimer % 4 === 0) emitSpark(mx, my);
+      });
+
+      // Smooth follow for ring
+      function animateCursor() {
+        rx += (mx - rx) * 0.12;
+        ry += (my - ry) * 0.12;
+        ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+        requestAnimationFrame(animateCursor);
+      }
+      animateCursor();
+
+      // Hover scale effect
+      const hoverEls = document.querySelectorAll('a, button, .spec-card, .ingredient-item, .testi-card, .btn-primary, .btn-outline');
+      hoverEls.forEach(el => {
+        el.addEventListener('mouseenter', () => ring.classList.add('hover'));
+        el.addEventListener('mouseleave', () => ring.classList.remove('hover'));
+      });
+
+      // Click burst
+      document.addEventListener('mousedown', () => ring.classList.add('click'));
+      document.addEventListener('mouseup',   () => ring.classList.remove('click'));
+
+      // Spark particles on cursor trail
+      function emitSpark(x, y) {
+        const s = document.createElement('div');
+        s.className = 'cursor-spark';
+        const size = 3 + Math.random() * 5;
+        const angle = Math.random() * Math.PI * 2;
+        const dist = 10 + Math.random() * 18;
+        const colors = ['#FFCC02','#FF8000','#FFE44D','#FF6B00'];
+        s.style.cssText = `
+          width:${size}px; height:${size}px;
+          left:${x + Math.cos(angle)*dist}px;
+          top:${y  + Math.sin(angle)*dist}px;
+          background:${colors[Math.floor(Math.random()*colors.length)]};
+          box-shadow: 0 0 ${size*2}px ${colors[0]};
+        `;
+        document.body.appendChild(s);
+        setTimeout(() => s.remove(), 600);
+      }
+    })();
+
+    /* ══════════════════════════════
+       GRAVITY-LOSS CANVAS PARTICLES
+    ══════════════════════════════ */
+    (function() {
+      const canvas = document.getElementById('gravity-canvas');
+      const ctx = canvas.getContext('2d');
+      const emojis = ['🥭','🍃','🌿','🌸','✨','🍋','🌱'];
+      const particles = [];
+
+      function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+      resize();
+      window.addEventListener('resize', resize);
+
+      class Particle {
+        constructor() { this.reset(true); }
+        reset(initial=false) {
+          this.x = Math.random() * canvas.width;
+          this.y = initial ? Math.random() * canvas.height : canvas.height + 40;
+          this.emoji = emojis[Math.floor(Math.random() * emojis.length)];
+          this.size = 14 + Math.random() * 22;
+          this.vy = -(0.25 + Math.random() * 0.7);   // float upward slowly
+          this.vx = (Math.random() - 0.5) * 0.4;     // gentle horizontal drift
+          this.rotSpeed = (Math.random() - 0.5) * 1.8;
+          this.rot = Math.random() * 360;
+          this.opacity = 0; this.targetOp = 0.55 + Math.random() * 0.35;
+          this.wobble = Math.random() * Math.PI * 2;
+          this.wobbleSpeed = 0.012 + Math.random() * 0.015;
+          this.wobbleAmp = 0.4 + Math.random() * 0.8;
+        }
+        update() {
+          this.wobble += this.wobbleSpeed;
+          this.x += this.vx + Math.sin(this.wobble) * this.wobbleAmp;
+          this.y += this.vy;
+          this.rot += this.rotSpeed;
+          if (this.opacity < this.targetOp) this.opacity = Math.min(this.targetOp, this.opacity + 0.008);
+          if (this.y < -60) this.reset();
+        }
+        draw() {
+          ctx.save();
+          ctx.globalAlpha = this.opacity;
+          ctx.translate(this.x, this.y);
+          ctx.rotate(this.rot * Math.PI / 180);
+          ctx.font = `${this.size}px serif`;
+          ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          // Glow around each particle
+          ctx.shadowColor  = 'rgba(255,204,2,0.7)';
+          ctx.shadowBlur   = 18;
+          ctx.fillText(this.emoji, 0, 0);
+          ctx.restore();
+        }
+      }
+
+      // Spawn particles
+      for (let i = 0; i < 28; i++) particles.push(new Particle());
+
+      // Mouse repulsion — particles drift away from cursor
+      let mouseX = -9999, mouseY = -9999;
+      document.addEventListener('mousemove', e => { mouseX = e.clientX; mouseY = e.clientY; });
+
+      function loop() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach(p => {
+          // Repulsion from cursor
+          const dx = p.x - mouseX, dy = p.y - mouseY;
+          const dist = Math.sqrt(dx*dx + dy*dy);
+          if (dist < 120) {
+            const force = (120 - dist) / 120;
+            p.x += (dx / dist) * force * 2.5;
+            p.y += (dy / dist) * force * 2.5;
+          }
+          p.update(); p.draw();
+        });
+        requestAnimationFrame(loop);
+      }
+      loop();
+    })();
+
+    /* ══════════════════════════════
+       HERO GLOW PULSE ON TITLE
+    ══════════════════════════════ */
+    (function() {
+      const title = document.getElementById('heroTitle');
+      if (!title) return;
+      let t = 0;
+      function pulseGlow() {
+        t += 0.03;
+        const gVal = 0.35 + Math.sin(t) * 0.2;
+        title.style.filter = `drop-shadow(0 0 ${40 + Math.sin(t)*20}px rgba(255,128,0,${gVal}))`;
+        requestAnimationFrame(pulseGlow);
+      }
+      pulseGlow();
+    })();
+
+    // ─── NAVBAR SCROLL ───
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // ─── HERO PARALLAX (Apple-style scroll compression) ───
+    const heroImg = document.getElementById('heroImg');
+    const heroContent = document.getElementById('heroContent');
+    const heroBadge = document.getElementById('heroBadge');
+    const heroTitle = document.getElementById('heroTitle');
+    const heroSub = document.getElementById('heroSub');
+    const heroCta = document.getElementById('heroCta');
+    const heroSection = document.getElementById('hero');
+
+    window.addEventListener('scroll', () => {
+      const scrollY = window.scrollY;
+      const heroH = heroSection.offsetHeight;
+      const progress = Math.min(scrollY / heroH, 1);
+
+      // Parallax on image — moves slower than scroll
+      if (heroImg) {
+        heroImg.style.transform = `translateY(${scrollY * 0.35}px) scale(${1 + scrollY * 0.0003})`;
+        heroImg.style.opacity = 1 - progress * 0.5;
+      }
+
+      // Title compresses and fades upward
+      if (heroTitle) {
+        heroTitle.style.transform = `translateY(${-scrollY * 0.18}px)`;
+        heroTitle.style.opacity = Math.max(0, 1 - progress * 2.2);
+      }
+      if (heroSub) {
+        heroSub.style.transform = `translateY(${-scrollY * 0.14}px)`;
+        heroSub.style.opacity = Math.max(0, 1 - progress * 2.8);
+      }
+      if (heroBadge) {
+        heroBadge.style.transform = `translateY(${-scrollY * 0.22}px)`;
+        heroBadge.style.opacity = Math.max(0, 1 - progress * 3);
+      }
+      if (heroCta) {
+        heroCta.style.transform = `translateY(${-scrollY * 0.1}px)`;
+        heroCta.style.opacity = Math.max(0, 1 - progress * 2.5);
+      }
+    });
+
+    // ─── HERO ENTRANCE ANIMATIONS ───
+    function animateIn(el, delay, fromY = 30) {
+      if (!el) return;
+      el.style.opacity = '0';
+      el.style.transform = `translateY(${fromY}px)`;
+      el.style.transition = `opacity 1s cubic-bezier(0.16,1,0.3,1) ${delay}s, transform 1s cubic-bezier(0.16,1,0.3,1) ${delay}s`;
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        el.style.opacity = '1';
+        el.style.transform = 'translateY(0)';
+      }));
+    }
+
+    window.addEventListener('load', () => {
+      animateIn(heroBadge, 0.2, 20);
+      animateIn(heroTitle, 0.45, 40);
+      animateIn(heroSub, 0.7, 30);
+      animateIn(heroCta, 0.9, 20);
+    });
+
+    // ─── SCROLL REVEAL (Intersection Observer) ───
+    const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -60px 0px' }
+    );
+    revealEls.forEach(el => revealObserver.observe(el));
+
+    // ─── MARQUEE CONTENT ───
+    const marqueeTrack = document.getElementById('marqueeTrack');
+    const marqueeItems = [
+      '🥭 Cold Pressed', '🌿 100% Natural', '❄️ No Preservatives',
+      '🌱 Farm Fresh', '🥭 Alphonso Grade-A', '☀️ Seasonal Harvest',
+      '🍃 Zero Additives', '💛 Loved by Millions'
+    ];
+    const doubled = [...marqueeItems, ...marqueeItems];
+    doubled.forEach((item, i) => {
+      const span = document.createElement('span');
+      span.textContent = item;
+      marqueeTrack.appendChild(span);
+      if (i < doubled.length - 1) {
+        const dot = document.createElement('span');
+        dot.textContent = '·';
+        dot.className = 'dot';
+        marqueeTrack.appendChild(dot);
+      }
+    });
+
+    // ─── FLOATING LEAVES ───
+    const leavesContainer = document.getElementById('floatingLeaves');
+    const leafSVG = `<svg viewBox="0 0 40 60" xmlns="http://www.w3.org/2000/svg">
+      <path d="M20 0 C30 10 40 25 20 60 C0 25 10 10 20 0Z"/>
+    </svg>`;
+    const leafCount = 14;
+
+    for (let i = 0; i < leafCount; i++) {
+      const leaf = document.createElement('div');
+      leaf.className = 'leaf';
+      leaf.innerHTML = leafSVG;
+
+      const size = 16 + Math.random() * 28;
+      const left = Math.random() * 100;
+      const duration = 12 + Math.random() * 18;
+      const delay = Math.random() * 20;
+      const hue = Math.random() > 0.5 ? '#2D6A4F' : '#52B788';
+
+      leaf.style.cssText = `
+        left: ${left}%;
+        width: ${size}px;
+        height: ${size * 1.5}px;
+        animation-duration: ${duration}s;
+        animation-delay: ${delay}s;
+      `;
+      leaf.querySelector('svg').style.fill = hue;
+      leavesContainer.appendChild(leaf);
+    }
+
+    // ─── SPEC CARD HOVER GLOW ───
+    document.querySelectorAll('.spec-card').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / rect.width) * 100;
+        const y = ((e.clientY - rect.top) / rect.height) * 100;
+        card.style.background = `radial-gradient(circle at ${x}% ${y}%, rgba(255,204,2,0.1), rgba(255,128,0,0.05) 60%, rgba(255,255,255,0.03))`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.background = '';
+      });
+    });
+  </script>
+</body>
+</html>
